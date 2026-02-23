@@ -1,0 +1,170 @@
+@page {
+    margin: 0.1in !important;
+}
+
+/* --------------------------------------------------------
+   CSS Custom Properties (Variables) for Theming
+-------------------------------------------------------- */
+:root {
+    --primary-color: #27a9e1;
+    --secondary-color: #222;
+    --accent-color: #ffc107;
+    --bg-color: #fff;
+    --text-color: #333;
+    --header-font: 'Oswald', sans-serif;
+    --body-font: 'Roboto', sans-serif;
+    --font-size-base: 14px;
+}
+
+/* --------------------------------------------------------
+   Reset & Base
+-------------------------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: var(--font-size-base);
+}
+
+body {
+    font-family: var(--body-font);
+    background: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    padding: 20px;
+}
+
+/* --------------------------------------------------------
+   Header & Footer
+-------------------------------------------------------- */
+
+/* HEADER LAYOUT */
+.header-table {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.header-table td {
+    border: none;
+    vertical-align: middle;
+}
+
+.header-table .logo {
+    max-height: 60px;
+}
+
+.header-table .student-info {
+    text-align: right;
+}
+
+.header-table .student-info .name {
+    font-size: 1.1em;
+    font-weight: bold;
+}
+
+.header-divider {
+    border-top: 1px solid #ccc;
+    margin: 15px 0;
+}
+
+/* FOOTER */
+footer {
+    border-top: 2px solid #eee;
+    padding-top: 10px;
+    margin-top: 20px;
+    font-size: 0.8em;
+    text-align: center;
+    color: #777;
+}
+
+/* --------------------------------------------------------
+   Program Section Layout
+-------------------------------------------------------- */
+.program-section {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.program-section td {
+    padding: 10px;
+    vertical-align: middle;
+}
+
+.program-section .logo {
+    max-width: 150px;
+    max-height: 100px;
+}
+
+.program-section .program-info h2 {
+    margin: 0;
+    font-size: 1.1em;
+    color: #222;
+}
+
+.program-section .program-info p {
+    margin-top: 5px;
+}
+
+/* --------------------------------------------------------
+    Preferred States Section
+-------------------------------------------------------- */
+.preferred-states p {
+    background: #f1f1f1;
+    padding: 10px;
+    border-left: 4px solid var(--primary-color);
+    border-radius: 4px;
+    font-style: italic;
+    margin: 0 0 15px 0;
+}
+
+/* --------------------------------------------------------
+   Titles, Tables, and Grids
+-------------------------------------------------------- */
+.title {
+    background-color: var(--primary-color);
+    color: #fff;
+    padding: 8px 12px;
+    font-size: 0.9em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    border-radius: 4px;
+}
+
+/* Table Styling */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 15px;
+}
+
+table th,
+table td {
+    padding: 8px;
+    border: 1px solid #ddd;
+    font-size: 0.9em;
+}
+
+table th {
+    background-color: #f7f7f7;
+    text-align: left;
+}
+
+/* Grid for multiple items */
+.grid-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 8px 0px;
+}
+
+.grid-card {
+    flex: 1 1 calc(50% - 20px);
+    border: 1px solid #ddd;
+    padding: 10px 20px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+    font-size: 0.9em;
+}

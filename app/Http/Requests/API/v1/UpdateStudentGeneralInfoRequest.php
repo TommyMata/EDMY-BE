@@ -1,0 +1,38 @@
+<?php
+
+namespace App\Http\Requests\API\v1;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class UpdateStudentGeneralInfoRequest extends FormRequest
+{
+    /**
+     * Determine if the user is authorized to make this request.
+     *
+     * @return bool
+     */
+    public function authorize()
+    {
+        return true;
+    }
+
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array
+     */
+    public function rules()
+    {
+        return [
+            'firstname' => 'nullable|string|max:255',
+            'lastname' => 'nullable|string|max:255',
+            'middlename' => 'nullable|string|max:255',
+            'gender' => 'nullable|string|in:M,F',
+            'country_id' => 'nullable|integer|exists:country,id',
+            'preferred_name' => 'nullable|string|max:255',
+            'cityob' => 'nullable|string|max:255',
+            'dateob' => 'nullable|date',
+            'countryob' => 'nullable|integer|exists:country,id',
+        ];
+    }
+}

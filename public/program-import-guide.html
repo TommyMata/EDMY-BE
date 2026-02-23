@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Program Import Guide - Wellspring</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        nav {
+            background: #f8f9fa;
+            padding: 20px;
+            border-bottom: 2px solid #e0e0e0;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        nav button {
+            background: white;
+            border: 2px solid #667eea;
+            color: #667eea;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        nav button:hover,
+        nav button.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .content {
+            padding: 40px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        section {
+            display: none;
+        }
+
+        section.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        h2 {
+            color: #667eea;
+            margin: 30px 0 20px 0;
+            font-size: 2em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #764ba2;
+            margin: 25px 0 15px 0;
+            font-size: 1.4em;
+        }
+
+        h4 {
+            color: #667eea;
+            margin: 15px 0 10px 0;
+        }
+
+        p {
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .step-box {
+            background: linear-gradient(135deg, #667eea10, #764ba210);
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .step-number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .steps {
+            counter-reset: step-counter;
+        }
+
+        .step {
+            counter-increment: step-counter;
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .step::before {
+            content: counter(step-counter);
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            font-weight: bold;
+            margin-right: 15px;
+            margin-bottom: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        tr:hover {
+            background: #f0f0f0;
+        }
+
+        .required {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        .optional {
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #ffc107;
+            margin: 20px 0;
+        }
+
+        .error-box {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            color: #721c24;
+        }
+
+        .success-box {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            color: #155724;
+        }
+
+        .code-box {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        .example {
+            background: #f8f9fa;
+            padding: 20px;
+            border: 2px dashed #667eea;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .checklist {
+            list-style: none;
+        }
+
+        .checklist li {
+            padding: 10px;
+            margin: 5px 0;
+            background: #f8f9fa;
+            border-radius: 5px;
+            border-left: 4px solid #667eea;
+        }
+
+        .checklist li::before {
+            content: "☐ ";
+            font-weight: bold;
+            color: #667eea;
+            margin-right: 10px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin: 5px 5px 5px 0;
+        }
+
+        .badge-required {
+            background: #ffe5e5;
+            color: #c0392b;
+        }
+
+        .badge-optional {
+            background: #e5f5e5;
+            color: #27ae60;
+        }
+
+        .badge-info {
+            background: #e5f0ff;
+            color: #667eea;
+        }
+
+        .faq-item {
+            margin: 20px 0;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            background: #f8f9fa;
+            padding: 15px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .faq-question:hover {
+            background: #e9ecef;
+        }
+
+        .faq-question::after {
+            content: "▼";
+            color: #667eea;
+            transition: transform 0.3s;
+        }
+
+        .faq-question.active::after {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            display: none;
+            padding: 15px;
+            background: white;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .faq-answer.active {
+            display: block;
+        }
+
+        .quick-ref {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .quick-card {
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .quick-card h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .quick-card p {
+            font-size: 0.95em;
+        }
+
+        .file-format {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .format-option {
+            flex: 1;
+            min-width: 150px;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .format-ok {
+            background: #d4edda;
+            border: 2px solid #28a745;
+            color: #155724;
+        }
+
+        .format-not {
+            background: #f8d7da;
+            border: 2px solid #dc3545;
+            color: #721c24;
+        }
+
+        footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            border-top: 2px solid #e0e0e0;
+            color: #666;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 10px;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .icon {
+            font-size: 1.5em;
+            margin-right: 10px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            nav {
+                flex-direction: column;
+            }
+
+            nav button {
+                width: 100%;
+            }
+
+            .content {
+                padding: 20px;
+                max-height: 70vh;
+            }
+
+            table {
+                font-size: 0.9em;
+            }
+
+            th, td {
+                padding: 8px;
+            }
+
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            h2 {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Program Import Guide</h1>
+            <p>Complete tutorial for importing educational programs</p>
+        </header>
+
+        <nav>
+            <button class="nav-btn active" onclick="showSection('start')">🚀 Quick Start</button>
+            <button class="nav-btn" onclick="showSection('fields')">📋 Fields</button>
+            <button class="nav-btn" onclick="showSection('examples')">💡 Examples</button>
+            <button class="nav-btn" onclick="showSection('actions')">⚙️ Actions</button>
+            <button class="nav-btn" onclick="showSection('tips')">✨ Tips</button>
+            <button class="nav-btn" onclick="showSection('faq')">❓ FAQ</button>
+        </nav>
+
+        <div class="content">
+            <!-- QUICK START SECTION -->
+            <section id="start" class="active">
+                <h2>🚀 Quick Start - 5 Minutes</h2>
+
+                <p style="font-size: 1.1em;">Follow these simple steps to import your programs:</p>
+
+                <div class="steps">
+                    <div class="step">
+                        <strong>Download Template</strong>
+                        <p>Click "Download Template" to get a pre-formatted Excel file with all correct column headers.</p>
+                        <span class="badge badge-info">✓ School ID already filled</span>
+                    </div>
+
+                    <div class="step">
+                        <strong>Fill Your Data</strong>
+                        <p>Enter your program information in the Excel file. Use the <strong>Fields</strong> tab to understand each column.</p>
+                        <span class="badge badge-required">Required fields only</span>
+                    </div>
+
+                    <div class="step">
+                        <strong>Upload File</strong>
+                        <p>Click "Upload File" and select your Excel spreadsheet.</p>
+                        <span class="badge badge-info">Accepts .xlsx or .xls</span>
+                    </div>
+
+                    <div class="step">
+                        <strong>Review Preview</strong>
+                        <p>The system shows a preview of your data. Check everything looks correct.</p>
+                        <span class="badge badge-info">No changes made yet</span>
+                    </div>
+
+                    <div class="step">
+                        <strong>Confirm & Sync</strong>
+                        <p>Click "Confirm & Sync" to complete the import. The system processes your data.</p>
+                        <span class="badge badge-required">Wait for completion</span>
+                    </div>
+
+                    <div class="step">
+                        <strong>Verify Results</strong>
+                        <p>Check the summary. Navigate to your programs list and verify data appears correctly.</p>
+                        <span class="badge badge-info">🎉 All done!</span>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 40px;">Required Fields (7 Total)</h3>
+                <p><strong>You MUST fill these fields for every program:</strong></p>
+
+                <table>
+                    <tr>
+                        <th>Field</th>
+                        <th>Example</th>
+                        <th>Format</th>
+                    </tr>
+                    <tr>
+                        <td><span class="required">id</span></td>
+                        <td>1, 2, 3</td>
+                        <td>Sequential number</td>
+                    </tr>
+                    <tr>
+                        <td><span class="required">school_id</span></td>
+                        <td>42</td>
+                        <td>Your school ID</td>
+                    </tr>
+                    <tr>
+                        <td><span class="required">program_type</span></td>
+                        <td>Bachelor, Master</td>
+                        <td>See allowed list</td>
+                    </tr>
+                    <tr>
+                        <td><span class="required">level</span></td>
+                        <td>Undergraduate</td>
+                        <td>See allowed list</td>
+                    </tr>
+                    <tr>
+                        <td><span class="required">action</span></td>
+                        <td>Add, Update</td>
+                        <td>What to do</td>
+                    </tr>
+                    <tr>
+                        <td><span class="required">name</span></td>
+                        <td>B.A. Business</td>
+                        <td>Max 100 chars</td>
+                    </tr>
+                    <tr>
+                        <td><span class="required">tuition</span></td>
+                        <td>60000</td>
+                        <td>No $ or commas!</td>
+                    </tr>
+                </table>
+
+                <h3>File Requirements</h3>
+                <div class="file-format">
+                    <div class="format-option format-ok">✅ .xlsx<br><small>Recommended</small></div>
+                    <div class="format-option format-ok">✅ .xls<br><small>Excel 97-2003</small></div>
+                    <div class="format-option format-not">❌ .csv<br><small>Not supported</small></div>
+                    <div class="format-option format-not">❌ Google Sheets<br><small>Not supported</small></div>
+                </div>
+
+                <h3>Before You Start - Checklist</h3>
+                <ul class="checklist">
+                    <li>Know your school ID (check your school URL: /school/XXX)</li>
+                    <li>Have your program data ready</li>
+                    <li>Know what action you need: Add, Update, Delete, or Restore</li>
+                    <li>For updates: Have existing program IDs</li>
+                    <li>Save file as .xlsx or .xls format</li>
+                </ul>
+            </section>
+
+            <!-- FIELDS SECTION -->
+            <section id="fields">
+                <h2>📋 Field Reference</h2>
+
+                <p>Complete list of all available fields. Only 7 are required, everything else is optional.</p>
+
+                <h3>✅ Required Fields</h3>
+
+                <div class="example">
+                    <h4>1. <span class="required">id</span></h4>
+                    <p><strong>Purpose:</strong> Row identifier</p>
+                    <p><strong>Example:</strong> 1, 2, 3, 4...</p>
+                    <p><strong>Format:</strong> Sequential whole number starting with 1</p>
+                    <p><strong>Note:</strong> Used to link parent and child programs</p>
+                </div>
+
+                <div class="example">
+                    <h4>2. <span class="required">school_id</span></h4>
+                    <p><strong>Purpose:</strong> Which school this program belongs to</p>
+                    <p><strong>Example:</strong> 42</p>
+                    <p><strong>Format:</strong> Whole number</p>
+                    <p><strong>How to find:</strong> Check your school URL (e.g., /school/42) or template is pre-filled</p>
+                </div>
+
+                <div class="example">
+                    <h4>3. <span class="required">action</span></h4>
+                    <p><strong>Purpose:</strong> What to do with this program</p>
+                    <p><strong>Options:</strong></p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li><strong>Add</strong> - Create new program</li>
+                        <li><strong>Update</strong> - Modify existing program</li>
+                        <li><strong>Delete</strong> - Remove program</li>
+                        <li><strong>Restore</strong> - Restore deleted program</li>
+                    </ul>
+                </div>
+
+                <div class="example">
+                    <h4>4. <span class="required">program_type</span></h4>
+                    <p><strong>Purpose:</strong> Type of program</p>
+                    <p><strong>Allowed values (choose exactly one):</strong></p>
+                    <div class="highlight">
+                        Bachelor | Master | PhD | Certificate | Diploma | Pathway | Foundation | English | Internship
+                    </div>
+                    <p><strong>Note:</strong> Must match exactly (case-sensitive)</p>
+                </div>
+
+                <div class="example">
+                    <h4>5. <span class="required">level</span></h4>
+                    <p><strong>Purpose:</strong> Education level</p>
+                    <p><strong>Allowed values (choose exactly one):</strong></p>
+                    <div class="highlight">
+                        Undergraduate | Graduate | Pre-Bachelor | Foundation | High School | Language School | Other
+                    </div>
+                </div>
+
+                <div class="example">
+                    <h4>6. <span class="required">name</span></h4>
+                    <p><strong>Purpose:</strong> Program name</p>
+                    <p><strong>Example:</strong> Bachelor of Business Administration</p>
+                    <p><strong>Format:</strong> Text, maximum 100 characters</p>
+                    <p><strong>Tip:</strong> Use clear, professional names</p>
+                </div>
+
+                <div class="example">
+                    <h4>7. <span class="required">tuition</span></h4>
+                    <p><strong>Purpose:</strong> Cost of the program</p>
+                    <p><strong>Example:</strong> 60000</p>
+                    <p><strong>Format:</strong> Whole numbers ONLY</p>
+                    <div class="error-box">
+                        ❌ WRONG: $60,000 | $60,000.00 | USD 60000<br>
+                        ✅ RIGHT: 60000
+                    </div>
+                    <p><strong>Rule:</strong> NO dollar signs, NO commas, NO decimals</p>
+                </div>
+
+                <h3 style="margin-top: 40px;">📝 Optional Fields</h3>
+
+                <table>
+                    <tr>
+                        <th>Field Name</th>
+                        <th>Description</th>
+                        <th>Example</th>
+                    </tr>
+                    <tr>
+                        <td>program_id</td>
+                        <td>Existing program ID (required only for Update/Delete/Restore)</td>
+                        <td>105</td>
+                    </tr>
+                    <tr>
+                        <td>parent_program_id</td>
+                        <td>Link to parent program (use parent's id value)</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>can_apply</td>
+                        <td>Students can apply? (Yes/No)</td>
+                        <td>Yes</td>
+                    </tr>
+                    <tr>
+                        <td>degree</td>
+                        <td>Degree types (comma-separated)</td>
+                        <td>BA, BS, MA</td>
+                    </tr>
+                    <tr>
+                        <td>published</td>
+                        <td>Visible to students? (Yes/No)</td>
+                        <td>Yes</td>
+                    </tr>
+                    <tr>
+                        <td>tuition_scale</td>
+                        <td>How tuition is measured</td>
+                        <td>Per Year</td>
+                    </tr>
+                    <tr>
+                        <td>program_fee</td>
+                        <td>Additional fee (no $ or commas)</td>
+                        <td>2000</td>
+                    </tr>
+                    <tr>
+                        <td>desc_short</td>
+                        <td>Short description (2-3 sentences)</td>
+                        <td>"Fast-track MBA..."</td>
+                    </tr>
+                    <tr>
+                        <td>desc</td>
+                        <td>Full description</td>
+                        <td>Complete program description</td>
+                    </tr>
+                </table>
+
+                <h3 style="margin-top: 40px;">🧪 Test Score Requirements</h3>
+                <p>For each test, you can specify minimum and maximum scores:</p>
+
+                <div class="quick-ref">
+                    <div class="quick-card">
+                        <h4>TOEFL</h4>
+                        <p>toefl_ibt_min<br>toefl_ibt_max</p>
+                    </div>
+                    <div class="quick-card">
+                        <h4>IELTS</h4>
+                        <p>ielts_min<br>ielts_max</p>
+                    </div>
+                    <div class="quick-card">
+                        <h4>GRE</h4>
+                        <p>gre_required<br>gre_score</p>
+                    </div>
+                    <div class="quick-card">
+                        <h4>GMAT</h4>
+                        <p>gmat_required<br>gmat_score</p>
+                    </div>
+                </div>
+
+                <h3>💰 Financial Fields</h3>
+                <table>
+                    <tr>
+                        <th>Field</th>
+                        <th>Purpose</th>
+                        <th>Format</th>
+                    </tr>
+                    <tr>
+                        <td>commission_type</td>
+                        <td>Percentage or Fixed Amount</td>
+                        <td>Text</td>
+                    </tr>
+                    <tr>
+                        <td>commission_percentage</td>
+                        <td>Agent commission %</td>
+                        <td>Number (15 = 15%)</td>
+                    </tr>
+                    <tr>
+                        <td>commission_amount</td>
+                        <td>Fixed commission</td>
+                        <td>Number (5000)</td>
+                    </tr>
+                    <tr>
+                        <td>deposit_required</td>
+                        <td>Deposit needed?</td>
+                        <td>Yes/No</td>
+                    </tr>
+                    <tr>
+                        <td>deposit_amount</td>
+                        <td>Deposit amount</td>
+                        <td>Number (10000)</td>
+                    </tr>
+                    <tr>
+                        <td>discount_percentage</td>
+                        <td>Discount %</td>
+                        <td>Number (5 = 5%)</td>
+                    </tr>
+                </table>
+            </section>
+
+            <!-- EXAMPLES SECTION -->
+            <section id="examples">
+                <h2>💡 Real Examples</h2>
+
+                <h3>Example 1: Add One Program</h3>
+                <div class="example">
+                    <p><strong>Scenario:</strong> You want to add a new Bachelor's program</p>
+                    <p><strong>What to fill:</strong></p>
+                    <div class="code-box">
+id       = 1
+school_id = 42
+program_id = (leave blank - new program)
+program_type = Bachelor
+level = Undergraduate
+action = Add
+name = B.A. Business Administration
+tuition = 60000
+                    </div>
+                    <p><strong>Result:</strong> New program created automatically</p>
+                </div>
+
+                <h3>Example 2: Update Tuition for Existing Program</h3>
+                <div class="example">
+                    <p><strong>Scenario:</strong> Change tuition from $55,000 to $60,000</p>
+                    <p><strong>What to fill:</strong></p>
+                    <div class="code-box">
+id = 1
+school_id = 42
+program_id = 105 (existing program)
+tuition = 60000 (new price)
+action = Update
+(other fields can be blank)
+                    </div>
+                    <p><strong>Result:</strong> Only tuition changes, everything else stays the same</p>
+                </div>
+
+                <h3>Example 3: Add Program with Parent-Child Relationship</h3>
+                <div class="example">
+                    <p><strong>Scenario:</strong> Create MBA with 3 specializations (Finance, Marketing, Management)</p>
+                    <table>
+                        <tr>
+                            <th>id</th>
+                            <th>name</th>
+                            <th>program_type</th>
+                            <th>parent_program_id</th>
+                            <th>action</th>
+                        </tr>
+                        <tr>
+                            <td>1</td>
+                            <td>M.B.A. Global</td>
+                            <td>Master</td>
+                            <td>(blank)</td>
+                            <td>Add</td>
+                        </tr>
+                        <tr style="background: #f0f0f0;">
+                            <td>2</td>
+                            <td>MBA - Finance</td>
+                            <td>Pathway</td>
+                            <td>1</td>
+                            <td>Add</td>
+                        </tr>
+                        <tr style="background: #f0f0f0;">
+                            <td>3</td>
+                            <td>MBA - Marketing</td>
+                            <td>Pathway</td>
+                            <td>1</td>
+                            <td>Add</td>
+                        </tr>
+                        <tr style="background: #f0f0f0;">
+                            <td>4</td>
+                            <td>MBA - Management</td>
+                            <td>Pathway</td>
+                            <td>1</td>
+                            <td>Add</td>
+                        </tr>
+                    </table>
+                    <p><strong>Important:</strong> Parent program (id=1) must appear first in file</p>
+                </div>
+
+                <h3>Example 4: Delete and Restore Program</h3>
+                <div class="example">
+                    <p><strong>Delete a program:</strong></p>
+                    <div class="code-box">
+id = 1
+school_id = 42
+program_id = 105 (program to delete)
+action = Delete
+                    </div>
+                    <p><strong>Restore the program (later):</strong></p>
+                    <div class="code-box">
+id = 1
+school_id = 42
+program_id = 105 (same program)
+action = Restore
+                    </div>
+                    <p><strong>Note:</strong> Delete is "soft delete" - program hidden but can be restored</p>
+                </div>
+
+                <h3>Example 5: Program with All Requirements</h3>
+                <div class="example">
+                    <p><strong>Scenario:</strong> Graduate program with full requirements</p>
+                    <table>
+                        <tr>
+                            <th style="background: #667eea;">Required Field</th>
+                            <th style="background: #667eea;">Value</th>
+                        </tr>
+                        <tr>
+                            <td>id</td>
+                            <td>1</td>
+                        </tr>
+                        <tr>
+                            <td>school_id</td>
+                            <td>42</td>
+                        </tr>
+                        <tr>
+                            <td>program_type</td>
+                            <td>Master</td>
+                        </tr>
+                        <tr>
+                            <td>level</td>
+                            <td>Graduate</td>
+                        </tr>
+                        <tr>
+                            <td>action</td>
+                            <td>Add</td>
+                        </tr>
+                        <tr>
+                            <td>name</td>
+                            <td>M.S. Computer Science</td>
+                        </tr>
+                        <tr>
+                            <td>tuition</td>
+                            <td>85000</td>
+                        </tr>
+                    </table>
+
+                    <p style="margin-top: 20px;"><strong>Plus optional fields:</strong></p>
+                    <table>
+                        <tr>
+                            <th style="background: #764ba2;">Optional Field</th>
+                            <th style="background: #764ba2;">Value</th>
+                        </tr>
+                        <tr>
+                            <td>can_apply</td>
+                            <td>Yes</td>
+                        </tr>
+                        <tr>
+                            <td>degree</td>
+                            <td>MS</td>
+                        </tr>
+                        <tr>
+                            <td>tuition_scale</td>
+                            <td>Per Year</td>
+                        </tr>
+                        <tr>
+                            <td>toefl_ibt_min</td>
+                            <td>100</td>
+                        </tr>
+                        <tr>
+                            <td>gre_required</td>
+                            <td>Yes</td>
+                        </tr>
+                        <tr>
+                            <td>gre_score</td>
+                            <td>320</td>
+                        </tr>
+                        <tr>
+                            <td>reference_required</td>
+                            <td>Yes</td>
+                        </tr>
+                        <tr>
+                            <td>reference_qty</td>
+                            <td>3</td>
+                        </tr>
+                        <tr>
+                            <td>commission_percentage</td>
+                            <td>15</td>
+                        </tr>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ACTIONS SECTION -->
+            <section id="actions">
+                <h2>⚙️ Import Actions</h2>
+
+                <p>Choose what action you want for each row in your file:</p>
+
+                <h3>1. ➕ ADD - Create New Program</h3>
+                <div class="step-box">
+                    <p><strong>Use when:</strong> Creating a completely new program</p>
+                    <p><strong>Required fields:</strong> All 7 basic fields</p>
+                    <p><strong>program_id:</strong> LEAVE BLANK (system auto-creates)</p>
+                    <p><strong>Example row:</strong></p>
+                    <div class="code-box">
+id=1 | school_id=42 | program_id=(blank) | program_type=Bachelor |
+level=Undergraduate | action=Add | name=B.A. Business | tuition=60000
+                    </div>
+                    <p><strong>Result:</strong> ✅ New program created with auto-assigned ID</p>
+                </div>
+
+                <h3>2. ✏️ UPDATE - Modify Existing Program</h3>
+                <div class="step-box">
+                    <p><strong>Use when:</strong> Changing information for existing program</p>
+                    <p><strong>Required fields:</strong> school_id, program_id, action</p>
+                    <p><strong>program_id:</strong> MUST provide existing program's ID</p>
+                    <p><strong>Other fields:</strong> Only fill fields you want to change</p>
+                    <p><strong>Example row:</strong></p>
+                    <div class="code-box">
+id=2 | school_id=42 | program_id=105 | tuition=55000 | action=Update
+                    </div>
+                    <p><strong>Result:</strong> ✅ Only tuition updates, everything else unchanged</p>
+                </div>
+
+                <h3>3. 🗑️ DELETE - Remove Program</h3>
+                <div class="step-box">
+                    <p><strong>Use when:</strong> Removing a program from view</p>
+                    <p><strong>Required fields:</strong> school_id, program_id, action</p>
+                    <p><strong>program_id:</strong> MUST provide existing program's ID</p>
+                    <p><strong>Type:</strong> Soft delete (program hidden, can restore)</p>
+                    <p><strong>Example row:</strong></p>
+                    <div class="code-box">
+id=3 | school_id=42 | program_id=105 | action=Delete
+                    </div>
+                    <p><strong>Result:</strong> ✅ Program hidden from view but not permanently deleted</p>
+                </div>
+
+                <h3>4. 🔄 RESTORE - Bring Back Deleted Program</h3>
+                <div class="step-box">
+                    <p><strong>Use when:</strong> Reactivating a previously deleted program</p>
+                    <p><strong>Required fields:</strong> school_id, program_id, action</p>
+                    <p><strong>program_id:</strong> MUST provide the deleted program's ID</p>
+                    <p><strong>Only works on:</strong> Programs that were soft-deleted</p>
+                    <p><strong>Example row:</strong></p>
+                    <div class="code-box">
+id=4 | school_id=42 | program_id=105 | action=Restore
+                    </div>
+                    <p><strong>Result:</strong> ✅ Program restored and visible again</p>
+                </div>
+
+                <h3>✅ Decision Tree</h3>
+                <div class="step-box">
+                    <p><strong>Which action should I use?</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li>Is this a NEW program never in system? → <strong>Add</strong></li>
+                        <li>Changing info on existing program? → <strong>Update</strong></li>
+                        <li>Want to hide program? → <strong>Delete</strong></li>
+                        <li>Bring back deleted program? → <strong>Restore</strong></li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- TIPS SECTION -->
+            <section id="tips">
+                <h2>✨ Tips & Best Practices</h2>
+
+                <h3>💡 Before You Import</h3>
+                <ul class="checklist">
+                    <li>Download template from system (has correct headers pre-filled)</li>
+                    <li>Your school ID is already filled in the template</li>
+                    <li>Start with a test file (1-3 programs) before bulk import</li>
+                    <li>Save file as .xlsx format (easiest to work with)</li>
+                    <li>Check for typos before uploading</li>
+                    <li>Have your existing program IDs ready (for Update/Delete)</li>
+                </ul>
+
+                <h3>🚨 Common Mistakes to Avoid</h3>
+                <div class="error-box">
+                    <p><strong>❌ WRONG:</strong></p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>program_type = "Bachelors" (should be "Bachelor")</li>
+                        <li>level = "Undergrad" (should be "Undergraduate")</li>
+                        <li>action = "add" (should be "Add" - capital A)</li>
+                        <li>can_apply = "yes" (should be "Yes" - capital Y)</li>
+                        <li>tuition = "$60,000" (should be "60000")</li>
+                        <li>tuition = "60000.00" (should be "60000" - no decimals)</li>
+                        <li>Adding with program_id filled (leave blank for Add)</li>
+                        <li>Updating without program_id (must provide it)</li>
+                    </ul>
+                </div>
+
+                <h3>✅ Best Practices</h3>
+                <div class="success-box">
+                    <p><strong>DO THIS:</strong></p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Use exact values from template/documentation</li>
+                        <li>Test with 1-2 programs first</li>
+                        <li>Review preview before clicking "Confirm & Sync"</li>
+                        <li>Use parent-child structure for programs with specializations</li>
+                        <li>Include descriptions for better student understanding</li>
+                        <li>Set can_apply=No for invitation-only programs</li>
+                        <li>Set published=No while setting up, change to Yes when ready</li>
+                        <li>Export existing programs before bulk update (as backup)</li>
+                    </ul>
+                </div>
+
+                <h3>📊 Working with Multiple Programs</h3>
+                <div class="step-box">
+                    <h4>Batch Import Strategy</h4>
+                    <ol>
+                        <li><strong>For 1-50 programs:</strong> One file, upload once</li>
+                        <li><strong>For 50-200 programs:</strong> Split into 2-3 files</li>
+                        <li><strong>For 200+ programs:</strong> Split into smaller batches (50-100 each)</li>
+                        <li><strong>Always:</strong> Start with test file first</li>
+                    </ol>
+                </div>
+
+                <h3>💰 Financial Configuration Tips</h3>
+                <div class="step-box">
+                    <h4>Commission Setup</h4>
+                    <ul style="margin-left: 20px;">
+                        <li><strong>Percentage:</strong> 15% of tuition (set type="Percentage", percentage=15)</li>
+                        <li><strong>Fixed:</strong> $5,000 per enrollment (set type="Fixed Amount", amount=5000)</li>
+                        <li><strong>With cap:</strong> 15% or max $10,000 (use amount_max field)</li>
+                        <li><strong>Follow-on:</strong> Use commission_follow_on fields for renewal payments</li>
+                    </ul>
+                </div>
+
+                <h3>🎯 Parent-Child Program Structure</h3>
+                <div class="step-box">
+                    <h4>When to Use</h4>
+                    <ul style="margin-left: 20px;">
+                        <li>Multiple specializations of same degree</li>
+                        <li>Different concentrations</li>
+                        <li>Pathways or bridge programs</li>
+                    </ul>
+                    <h4>Important Rules</h4>
+                    <ol>
+                        <li>Parent must come BEFORE child in file</li>
+                        <li>Child's parent_program_id = parent's id value</li>
+                        <li>Parent can be standalone or have children</li>
+                        <li>All in one file for proper linking</li>
+                    </ol>
+                </div>
+
+                <h3>🔍 Verification Checklist After Import</h3>
+                <ul class="checklist">
+                    <li>Count of programs matches what I submitted</li>
+                    <li>Program names are spelled correctly</li>
+                    <li>Tuition amounts look right (no $ or commas)</li>
+                    <li>can_apply setting is correct</li>
+                    <li>Published status is what I set</li>
+                    <li>Parent-child links are correct</li>
+                    <li>Test requirements show properly</li>
+                    <li>Commission structure is configured</li>
+                    <li>Financial information is accurate</li>
+                </ul>
+
+                <h3>⚡ Troubleshooting Tips</h3>
+                <table>
+                    <tr>
+                        <th>Problem</th>
+                        <th>Solution</th>
+                    </tr>
+                    <tr>
+                        <td>File won't upload</td>
+                        <td>Save as .xlsx, check file isn't corrupted, re-download template</td>
+                    </tr>
+                    <tr>
+                        <td>"School ID not found"</td>
+                        <td>Verify school ID in URL or use template (pre-filled)</td>
+                    </tr>
+                    <tr>
+                        <td>"Program type not valid"</td>
+                        <td>Check exact spelling from allowed list, no extra spaces</td>
+                    </tr>
+                    <tr>
+                        <td>Program doesn't appear</td>
+                        <td>Refresh page, check if published=Yes, verify import succeeded</td>
+                    </tr>
+                    <tr>
+                        <td>"Tuition is invalid"</td>
+                        <td>Remove $, commas, decimals. Use only numbers: 60000</td>
+                    </tr>
+                    <tr>
+                        <td>Parent-child not linked</td>
+                        <td>Parent must appear first in file, use parent's id value</td>
+                    </tr>
+                </table>
+            </section>
+
+            <!-- FAQ SECTION -->
+            <section id="faq">
+                <h2>❓ Frequently Asked Questions</h2>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Can I import programs in bulk?</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>Yes!</strong> Import 1 program or 1,000 at once. Recommended batch sizes:</p>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>1-100 programs: One file</li>
+                            <li>100-500 programs: Split into 2-3 files</li>
+                            <li>500+: Split into batches of 100-200</li>
+                        </ul>
+                        <p style="margin-top: 10px;"><strong>Processing time:</strong> 1-5 minutes depending on file size</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>What if I make a mistake?</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>You have options:</p>
+                        <ul style="margin-left: 20px;">
+                            <li><strong>New program (Add):</strong> Delete and re-import with correct data</li>
+                            <li><strong>Update:</strong> Make corrections and update again</li>
+                            <li><strong>Deleted by mistake:</strong> Use Restore action to bring it back</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Can I update only some fields?</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>Yes!</strong> For Update action:</p>
+                        <ul style="margin-left: 20px;">
+                            <li>Only fill fields you want to change</li>
+                            <li>Leave other fields blank</li>
+                            <li>System only updates fields with data</li>
+                        </ul>
+                        <p style="margin-top: 10px;"><strong>Example:</strong> Change tuition only, everything else stays the same</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>How do I handle programs with specializations?</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>Use parent-child structure:</strong></p>
+                        <ul style="margin-left: 20px;">
+                            <li>Parent program = main degree (e.g., MBA)</li>
+                            <li>Child programs = specializations (e.g., Finance, Marketing)</li>
+                            <li>Set child's parent_program_id to parent's id</li>
+                            <li>Include all in same file, parent first</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>What file formats are accepted?</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>✅ Supported:</strong></p>
+                        <ul style="margin-left: 20px;">
+                            <li>.xlsx (Excel 2007+) - Recommended</li>
+                            <li>.xls (Excel 97-2003)</li>
+                        </ul>
+                        <p style="margin-top: 10px;"><strong>❌ Not supported:</strong></p>
+                        <ul style="margin-left: 20px;">
+                            <li>.csv</li>
+                            <li>Google Sheets</li>
+                            <li>.ods (LibreOffice)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Can I import programs from another school?</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>Yes!</strong> If you have the data in Excel format:</p>
+                        <ul style="margin-left: 20px;">
+                            <li>Export from source school</li>
+                            <li>Change school_id to your school's ID</li>
+                            <li>Set action to Add (leaves program_id blank)</li>
+                            <li>Upload and sync</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>How do I set up agent commissions?</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>Use commission fields:</strong></p>
+                        <ul style="margin-left: 20px;">
+                            <li><strong>commission_type:</strong> "Percentage" or "Fixed Amount"</li>
+                            <li><strong>commission_percentage:</strong> 15 (for 15%)</li>
+                            <li><strong>commission_amount:</strong> 5000 (for $5,000 fixed)</li>
+                            <li><strong>commission_amount_max:</strong> Cap the commission</li>
+                        </ul>
+                        <p style="margin-top: 10px;"><strong>Example:</strong> 15% of tuition or $10,000 max</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>What happens if import is taking too long?</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>Typical processing times:</strong></p>
+                        <ul style="margin-left: 20px;">
+                            <li>1-100 programs: 1-2 minutes</li>
+                            <li>100-500 programs: 2-5 minutes</li>
+                            <li>500+: 5-10 minutes</li>
+                        </ul>
+                        <p style="margin-top: 10px;"><strong>If stuck longer than 15 minutes:</strong> Contact administrator</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Can I hide a program without deleting it?</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>Yes, two ways:</strong></p>
+                        <ol>
+                            <li><strong>Set published=No:</strong> Program hidden from students but not deleted</li>
+                            <li><strong>Use Delete action:</strong> Soft-delete hides program, can restore later</li>
+                        </ol>
+                        <p style="margin-top: 10px;"><strong>Difference:</strong> published=No can be changed easily, Delete requires Restore to undo</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>How often can I import programs?</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>As often as needed!</strong> No limits on:</p>
+                        <ul style="margin-left: 20px;">
+                            <li>Frequency of imports</li>
+                            <li>Number of programs</li>
+                            <li>Updates per program</li>
+                        </ul>
+                        <p style="margin-top: 10px;"><strong>Common scenarios:</strong></p>
+                        <ul style="margin-left: 20px;">
+                            <li>Weekly during enrollment season</li>
+                            <li>Semester-based updates</li>
+                            <li>Real-time price adjustments</li>
+                            <li>Bulk requirement changes</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>What does "soft delete" mean?</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>Soft delete = Hide, don't destroy</strong></p>
+                        <ul style="margin-left: 20px;">
+                            <li>Program is hidden from view</li>
+                            <li>Data is preserved in database</li>
+                            <li>Can be restored anytime</li>
+                            <li>Important for audit trails and compliance</li>
+                        </ul>
+                        <p style="margin-top: 10px;"><strong>Advantage:</strong> No data loss, fully reversible</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Can I use copy-paste values?</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>Yes! Here are copy-paste values:</strong></p>
+
+                        <p style="margin-top: 15px;"><strong>Program Types:</strong></p>
+                        <div class="code-box">
+Bachelor  Master  PhD  Certificate  Diploma  Pathway  Foundation  English  Internship
+                        </div>
+
+                        <p style="margin-top: 15px;"><strong>Education Levels:</strong></p>
+                        <div class="code-box">
+Undergraduate  Graduate  Pre-Bachelor  Foundation  High School  Language School  Other
+                        </div>
+
+                        <p style="margin-top: 15px;"><strong>Yes/No Fields:</strong></p>
+                        <div class="code-box">
+Yes  No
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <p>Wellspring Program Import Guide v1.0 | December 2024</p>
+            <p>Need help? Contact your system administrator</p>
+        </footer>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => section.classList.remove('active'));
+
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+
+            // Add active class to clicked button
+            event.target.classList.add('active');
+
+            // Scroll to top
+            document.querySelector('.content').scrollTop = 0;
+        }
+
+        function toggleFaq(element) {
+            element.classList.toggle('active');
+            element.nextElementSibling.classList.toggle('active');
+        }
+
+        // Allow clicking FAQ items
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.style.cursor = 'pointer';
+        });
+    </script>
+</body>
+</html>

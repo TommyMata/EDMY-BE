@@ -1,0 +1,69 @@
+name: Deploy to Production
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    env:
+      APP_ENVIRONMENT: production
+      HEAD_COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+      SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+      ENV_ENCRYPTION_KEY: ${{ secrets.ENV_ENCRYPTION_KEY_PRODUCTION }}
+      SERVER_HOST: ${{ secrets.SERVER_HOST_PRODUCTION }}
+      SERVER_USERNAME: ${{ secrets.SERVER_USERNAME_PRODUCTION }}
+      DOCUMENT_ROOT: ${{ secrets.DOCUMENT_ROOT_PRODUCTION }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up SSH key
+        run: |
+          mkdir -p ~/.ssh/
+          echo "${{ env.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+          ssh-keyscan -H ${{ env.SERVER_HOST }} >> ~/.ssh/known_hosts
+
+      - name: Sync project to EC2
+        run: |
+          rsync -avz --delete --exclude-from='.gitignore' \
+          --exclude='.htaccess' \
+          --exclude='storage/logs' \
+          --exclude='storage/app' \
+          --rsync-path="sudo rsync" \
+          ./ ${{ env.SERVER_USERNAME }}@${{ env.SERVER_HOST }}:${{ env.DOCUMENT_ROOT }}/ \
+          && ssh ${{ env.SERVER_USERNAME }}@${{ env.SERVER_HOST }} 'sudo chown -R $USER:www-data ${{ env.DOCUMENT_ROOT }} && sudo chmod -R 775 ${{ env.DOCUMENT_ROOT }}'
+
+      - name: SSH into EC2
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ env.SERVER_HOST }}
+          username: ${{ env.SERVER_USERNAME }}
+          key: ${{ env.SSH_PRIVATE_KEY }}
+          port: 22
+          script: |
+            cd ${{ env.DOCUMENT_ROOT }}
+
+            git remote set-url origin git@github.com:${{ github.repository }}.git
+
+            composer install --no-interaction --no-ansi --no-progress --optimize-autoloader
+
+            php artisan env:decrypt --key="${{ env.ENV_ENCRYPTION_KEY }}" --env=${{ env.APP_ENVIRONMENT }} --force
+            mv -f .env.${{ env.APP_ENVIRONMENT }} .env
+
+            php artisan key:generate
+            yes | php artisan jwt:secret
+            php artisan storage:link
+            php artisan migrate
+
+            php artisan route:clear
+            php artisan config:clear
+            php artisan view:clear
+            php artisan cache:clear
+            php artisan clear-compiled
+            composer dump-autoload
